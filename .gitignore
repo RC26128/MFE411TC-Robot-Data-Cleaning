@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Restricted source and generated binary data must stay outside GitHub.
+*.hdf5
+raw_data/
+submission/
+outputs/
+
+# Local editors and operating systems.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

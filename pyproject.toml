@@ -1,0 +1,10 @@
+[project]
+name = "mfe411tc-robot-data-cleaning"
+version = "1.0.0"
+description = "Reproducible episode-level quality audit for robot demonstration data"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+

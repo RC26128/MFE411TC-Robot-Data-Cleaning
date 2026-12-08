@@ -1,0 +1,14 @@
+metric,threshold
+max_position_step,0.01665386328473682
+max_rotation_step,0.11694779191166156
+max_gripper_step,0.6517614966630936
+max_image_difference,8.013869919776912
+min_gripper_switches,113.4749999999998
+maximum_start_robust_distance,10.312835136443876
+maximum_end_robust_distance,21.17796107192483
+min_blur_score,75.0
+max_dark_fraction,0.5
+max_saturated_fraction,0.25
+minimum_state_image_mismatch_frames,5.0
+minimum_duplicate_run,3.0
+minimum_quality_run,3.0

@@ -1,0 +1,85 @@
+{
+  "image_size": 224,
+  "expected_state_dimension": 7,
+  "expected_action_dimension": 7,
+  "thumbnail_size": 32,
+  "frame_index_base": 0,
+  "candidate_policy": {
+    "episode_quantile": 0.995,
+    "minimum_duplicate_run": 3,
+    "minimum_quality_run": 3,
+    "minimum_state_image_mismatch_frames": 5
+  },
+  "explicit_thresholds": {
+    "max_position_step": null,
+    "max_rotation_step": null,
+    "max_gripper_step": null,
+    "min_blur_score": 75.0,
+    "max_dark_fraction": 0.5,
+    "max_saturated_fraction": 0.25,
+    "max_frame_difference": null,
+    "min_gripper_switches": null,
+    "maximum_start_robust_distance": null,
+    "maximum_end_robust_distance": null,
+    "minimum_state_image_mismatch_frames": 5
+  },
+  "manual_review": {
+    "episode_000013.hdf5": {
+      "decision": "retain",
+      "reason": "Five transitions around frames 37-44 combined relatively large state changes with smaller downsampled frame changes. Contact-sheet review shows continuous image evolution; the camera viewpoint reduces apparent motion. No freeze or missing segment is evident."
+    },
+    "episode_000023.hdf5": {
+      "decision": "retain",
+      "reason": "The high gripper switching count reflects repeated small adjustments during a long demonstration rather than a prolonged invalid state. Frames 140-257 are continuous and the final object placement is valid."
+    },
+    "episode_000064.hdf5": {
+      "decision": "retain",
+      "reason": "The 226-227 gripper transition is a deliberate release after the object reaches the blue tray. The object remains in the tray in later frames, with no image corruption or temporal discontinuity."
+    },
+    "episode_000065.hdf5": {
+      "decision": "retain",
+      "reason": "The largest position change at 261-263 occurs during rapid placement. Image change is continuous, the object remains in the tray, and no frame repetition or invalid values were found."
+    },
+    "episode_000080.hdf5": {
+      "decision": "retain",
+      "reason": "Position, rotation, gripper and image changes coincide at 224-226. Visual review shows a rapid but coherent object transfer into the tray rather than a sensor jump or dropped frames."
+    },
+    "episode_000136.hdf5": {
+      "decision": "retain",
+      "reason": "The 238-239 gripper step is an intentional close/release action. Frames before and after are continuous and the object is correctly deposited in the tray."
+    },
+    "episode_000142.hdf5": {
+      "decision": "retain",
+      "reason": "The rapid translation at 261-263 is accompanied by progressive image change during a valid placement motion. The sequence has no repeated frames, frozen state, or visual corruption."
+    },
+    "episode_000147.hdf5": {
+      "decision": "retain",
+      "reason": "The high rotation and gripper changes around frames 113-116 represent a fast manipulation phase. Camera frames evolve continuously and the demonstration ends with the object in the tray."
+    },
+    "episode_000151.hdf5": {
+      "decision": "retain",
+      "reason": "The initial pose is a cohort-relative outlier, but the trajectory remains smooth and the frames show a valid approach, grasp, placement and retraction sequence. Initial pose variation alone does not make the file unusable."
+    },
+    "episode_000154.hdf5": {
+      "decision": "retain",
+      "reason": "The initial pose lies outside the typical cohort range, but the remainder of the path is smooth and the final image shows a valid placement. Pose variation alone is not sufficient evidence of an unusable recording."
+    },
+    "episode_000206.hdf5": {
+      "decision": "retain",
+      "reason": "The high gripper switching count comes from many small adjustments around manipulation. No severe spike, camera freeze, invalid value, or task failure was found, so the recording is retained."
+    },
+    "episode_000207.hdf5": {
+      "decision": "retain",
+      "reason": "The final state is a cohort-relative pose outlier, but the final camera frame shows the object in the tray and the preceding motion is continuous. This is a post-placement endpoint variation, not an exclusion criterion."
+    },
+    "episode_000225.hdf5": {
+      "decision": "retain",
+      "reason": "The final state is an endpoint outlier, while the final image clearly shows the object in the tray. This is post-placement pose variation rather than a recording-quality defect."
+    },
+    "episode_000247.hdf5": {
+      "decision": "retain",
+      "reason": "A single rotation peak at 143-144 is only weakly reflected in the image difference. Adjacent frames show continuous evolution and later frames confirm successful placement; this is a borderline retain because camera projection can underrepresent rotation."
+    }
+  }
+}
+
